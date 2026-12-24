@@ -18,8 +18,8 @@ test.describe('Open account', () => {
     const addCustomerPage = new AddCustomerPage(page);
 
     await addCustomerPage.open();
-    await addCustomerPage.expectDialogMessageContains('Customer added successfully');
     await addCustomerPage.addCustomer(firstName, lastName, postCode);
+    await addCustomerPage.expectDialogMessageContains('Customer added successfully');
     await page.reload();
   });
 
@@ -30,8 +30,8 @@ test.describe('Open account', () => {
     const fullName = `${firstName} ${lastName}`;
 
     await managerPage.clickOpenAccount();
-    await openAccountPage.expectDialogMessageContains('Account created successfully');
     await openAccountPage.openAccount(fullName, 'Dollar');
+    await openAccountPage.expectDialogMessageContains('Account created successfully');
 
     await page.reload();
     await managerPage.clickCustomers();
