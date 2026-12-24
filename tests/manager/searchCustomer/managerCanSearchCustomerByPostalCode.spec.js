@@ -16,8 +16,8 @@ test.beforeEach(async ({ page }) => {
   const addCustomerPage = new AddCustomerPage(page);
 
   await addCustomerPage.open();
-  await addCustomerPage.expectDialogMessageContains('Customer added successfully');
   await addCustomerPage.addCustomer(firstName, lastName, postalCode);
+  await addCustomerPage.expectDialogMessageContains('Customer added successfully');
   await page.reload();
 });
 
