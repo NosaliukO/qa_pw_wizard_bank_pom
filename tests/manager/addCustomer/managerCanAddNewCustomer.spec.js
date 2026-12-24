@@ -14,8 +14,8 @@ test('Assert manager can add new customer', async ({ page }) => {
   const customersListPage = new CustomersListPage(page);
 
   await addCustomerPage.open();
-  await addCustomerPage.expectDialogMessageContains('Customer added successfully');
   await addCustomerPage.addCustomer(firstName, lastName, postCode);
+  await addCustomerPage.expectDialogMessageContains('Customer added successfully');
 
   await page.reload();
   await managerPage.clickCustomers();
