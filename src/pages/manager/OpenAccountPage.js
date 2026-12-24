@@ -22,8 +22,9 @@ export class OpenAccountPage {
 
   async expectDialogMessageContains(text) {
     this.page.once('dialog', async (dialog) => {
-      expect(dialog.message()).toContain(text);
+      const message = dialog.message();
       await dialog.accept();
+      expect(message).toContain(text);
     });
   }
 }
