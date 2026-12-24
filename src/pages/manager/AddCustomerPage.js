@@ -1,43 +1,30 @@
 import { expect } from '@playwright/test';
 
-export class AddCustomerPage {
+export class OpenAccountPage {
   constructor(page) {
     this.page = page;
-    this.firstNameInput = page.locator('input[ng-model="fName"]');
-    this.lastNameInput = page.locator('input[ng-model="lName"]');
-    this.postCodeInput = page.locator('input[ng-model="postCd"]');
-    this.submitButton = page.locator('button[type="submit"]');
+    this.customerSelect = page.locator('#userSelect');
+    this.currencySelect = page.locator('#currency');
+    this.processButton = page.getByRole('button', { name: 'Process' });
   }
 
   async open() {
     await this.page.goto(
-      '/angularJs-protractor/BankingProject/#/manager/addCust',
+      '/angularJs-protractor/BankingProject/#/manager/openAccount',
     );
   }
 
-  async fillFirstName(firstName) {
-    await this.firstNameInput.fill(firstName);
-  }
-
-  async fillLastName(lastName) {
-    await this.lastNameInput.fill(lastName);
-  }
-
-  async fillPostCode(postCode) {
-    await this.postCodeInput.fill(postCode);
-  }
-
-  async addCustomer(firstName, lastName, postCode) {
-    await this.fillFirstName(firstName);
-    await this.fillLastName(lastName);
-    await this.fillPostCode(postCode);
-    await this.submitButton.click();
+  async openAccount(customerName, currency) {
+    await this.customerSelect.selectOption({ label: customerName });
+    await this.currencySelect.selectOption(currency);
+    await this.processButton.click();
   }
 
   async expectDialogMessageContains(text) {
     this.page.once('dialog', async (dialog) => {
-      expect(dialog.message()).toContain(text);
+      const message = dialog.message();
       await dialog.accept();
+      expect(message).toContain(text);
     });
   }
 }
