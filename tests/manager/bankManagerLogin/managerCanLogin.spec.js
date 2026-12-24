@@ -7,6 +7,6 @@ test('Assert manager can login', async ({ page }) => {
   const managerPage = new BankManagerMainPage(page);
 
   await homePage.open();
-  await homePage.clickBankManagerLogin();
+  await homePage.clickBankManagerLoginButton();
   await managerPage.expectManagerTabsVisible();
 });
