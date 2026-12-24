@@ -17,8 +17,8 @@ test.describe('Delete customer', () => {
     const addCustomerPage = new AddCustomerPage(page);
 
     await addCustomerPage.open();
-    await addCustomerPage.expectDialogMessageContains('Customer added successfully');
     await addCustomerPage.addCustomer(firstName, lastName, postCode);
+    await addCustomerPage.expectDialogMessageContains('Customer added successfully');
     await page.reload();
   });
 
